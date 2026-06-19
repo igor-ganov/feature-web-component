@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@igor-ganov/subtree-router": "workspace:*",
+    "@lit-labs/signals": "^0.3.0",
     "lit": "^3.3.3"
   },
   "devDependencies": {

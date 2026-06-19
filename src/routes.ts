@@ -4,6 +4,7 @@ import type { Route, RouteContext } from '@igor-ganov/subtree-router';
 // Importing the page modules registers their custom elements.
 import './views/feature-list';
 import './views/feature-item';
+import './views/feature-counter';
 import './views/feature-not-found';
 
 /**
@@ -21,6 +22,10 @@ export const routes: readonly Route<TemplateResult>[] = [
     pattern: 'item/:id',
     render: ({ params, base }) =>
       html`<feature-item .itemId=${params['id'] ?? ''} .base=${base}></feature-item>`,
+  },
+  {
+    pattern: 'counter',
+    render: () => html`<feature-counter></feature-counter>`,
   },
 ];
 

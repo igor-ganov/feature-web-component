@@ -1,8 +1,11 @@
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { SignalWatcher } from '@lit-labs/signals';
 import type { SubtreeRouter } from '@igor-ganov/subtree-router';
 import { createAppRouter } from './app';
+import { toHref } from './href';
+import { count } from './state/counter';
 import { rootStyles } from './styles';
 
 /**
@@ -16,7 +19,7 @@ import { rootStyles } from './styles';
  * router is created in `updated`, once both `base` and the outlet are available.
  */
 @customElement('feature-app')
-export class FeatureApp extends LitElement {
+export class FeatureApp extends SignalWatcher(LitElement) {
   static override styles = rootStyles;
 
   @property({ type: String }) base = '';
@@ -43,7 +46,14 @@ export class FeatureApp extends LitElement {
   override render(): TemplateResult {
     return html`
       <div class="frame">
-        <span class="badge">web component · own router · Lit</span>
+        <header class="bar">
+          <span class="badge">web component · own router · Lit</span>
+          <span class="count" aria-live="polite">count: ${count.get()}</span>
+        </header>
+        <nav aria-label="Feature navigation">
+          <a href=${toHref(this.base)}>Items</a>
+          <a href=${toHref(this.base, 'counter')}>Counter</a>
+        </nav>
         <main class="outlet" role="region" aria-label="Feature content" tabindex="-1"></main>
       </div>
     `;
