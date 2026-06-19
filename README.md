@@ -1,8 +1,10 @@
 # @igor-ganov/feature-web-component
 
-Defines the `<feature-app>` custom element — a self-contained feature UI that runs its own
-client-side router ([`@igor-ganov/subtree-router`](../router-lib)) over a URL subtree the
-host application delegates to it.
+Defines the `<feature-app>` custom element (built with **[Lit](https://lit.dev)**) — a
+self-contained feature UI that runs its own client-side router
+([`@igor-ganov/subtree-router`](../router-lib)) over a URL subtree the host application
+delegates to it. The headless router reports the active route; the Lit element holds it as
+reactive `@state()` and renders it with lit-html.
 
 ## Usage
 
@@ -18,10 +20,9 @@ host application delegates to it.
   Every path under it is routed internally by the element; navigations outside it are left
   to the host.
 
-The element uses Shadow DOM for style encapsulation and builds its DOM imperatively (no
-`innerHTML`), keeping markup semantic and accessible. Its internal links are plain `<a>`
-elements — the Navigation API turns their clicks into same-document transitions
-automatically, so the host framework never sees them.
+The element uses Lit's Shadow DOM rendering, keeping markup semantic and accessible. Its
+internal links are plain `<a>` elements — the Navigation API turns their clicks into
+same-document transitions automatically, so the host framework never sees them.
 
 ## Scripts
 

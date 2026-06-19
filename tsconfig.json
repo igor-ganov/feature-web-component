@@ -9,6 +9,8 @@
     "sourceMap": true,
     "outDir": "./dist",
     "rootDir": "./src",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
     "strict": true,
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,

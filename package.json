@@ -27,7 +27,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@igor-ganov/subtree-router": "workspace:*"
+    "@igor-ganov/subtree-router": "workspace:*",
+    "lit": "^3.3.3"
   },
   "devDependencies": {
     "typescript": "^6.0.3"
