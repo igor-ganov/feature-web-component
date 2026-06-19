@@ -1,10 +1,13 @@
 # @igor-ganov/feature-web-component
 
-Defines the `<feature-app>` custom element (built with **[Lit](https://lit.dev)**) — a
-self-contained feature UI that runs its own client-side router
-([`@igor-ganov/subtree-router`](../router-lib)) over a URL subtree the host application
-delegates to it. The headless router reports the active route; the Lit element holds it as
-reactive `@state()` and renders it with lit-html.
+Defines the `<feature-app>` custom element (built with **[Lit](https://lit.dev)**) — the
+**application root** of a self-contained feature that runs its own client-side router
+([`@igor-ganov/subtree-router`](../router-lib)) over a URL subtree the host delegates to it.
+
+The root element holds no page logic: it just owns the outlet and initialises the router.
+Routes live in a single file ([`routes.ts`](src/routes.ts)) as `path + lambda that creates a
+component`; each page is its own Lit element in `views/`. Route parameters flow into a page
+via property bindings on the lambda.
 
 ## Usage
 
@@ -30,21 +33,28 @@ The element is **mount-agnostic** — it carries no knowledge of *where* it live
   outside it are left to the host. The element reasons only in base-relative terms, so the
   same package works mounted at `/feature`, `/admin`, or `/`.
 
-The element uses Lit's Shadow DOM rendering, keeping markup semantic and accessible. Its
-internal links are plain `<a>` elements — the Navigation API turns their clicks into
+Page links are plain `<a>` elements — the Navigation API turns their clicks into
 same-document transitions automatically, so the host framework never sees them.
 
 ## Structure
 
 ```
 src/
-  index.ts            barrel — importing it registers <feature-app>
-  feature-app.ts      the LitElement (view layer + router lifecycle)
-  styles.ts           component styles (css``)
-  routing.ts          route patterns + base-relative href helper (no concrete path)
-  model/items.ts      domain data + lookup
-  views/              list.ts, item.ts, not-found.ts + render-view.ts (strategy map)
+  index.ts                  barrel — importing it registers <feature-app>
+  feature-app.ts            root element: owns the outlet, initialises the router (no page logic)
+  app.ts                    app-root composition: routes + Lit commit adapter -> router
+  routes.ts                 THE routes file: pattern + lambda creating a component
+  href.ts                   base-relative href helper (no concrete path)
+  styles.ts                 root shell styles
+  model/items.ts            domain data + lookup
+  views/
+    feature-list.ts         <feature-list>  — index page (own Lit element)
+    feature-item.ts         <feature-item>  — detail page (@property itemId)
+    feature-not-found.ts    <feature-not-found> — fallback page
 ```
+
+To add a route: create a page component in `views/`, then add one `{ pattern, render }` entry
+to `routes.ts`. Nothing else changes.
 
 ## Scripts
 
