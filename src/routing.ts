@@ -5,7 +5,7 @@
  * and `toHref` builds links from that runtime `base`.
  */
 
-export const PATTERNS: readonly string[] = ['', 'inbox', 'sent', 'item/:id'];
+export const PATTERNS: readonly string[] = ['', 'item/:id'];
 
 /** Builds an absolute href from the host-supplied base and a base-relative path. */
 export const toHref = (base: string, path = ''): string => {

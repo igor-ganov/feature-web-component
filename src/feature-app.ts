@@ -4,7 +4,7 @@ import type { PropertyValues, TemplateResult } from 'lit';
 import { createSubtreeRouter } from '@igor-ganov/subtree-router';
 import type { RouteMatch, SubtreeRouter } from '@igor-ganov/subtree-router';
 import { featureAppStyles } from './styles';
-import { PATTERNS, toHref } from './routing';
+import { PATTERNS } from './routing';
 import { renderView } from './views/render-view';
 
 /**
@@ -64,11 +64,6 @@ export class FeatureApp extends LitElement {
     return html`
       <div class="frame">
         <span class="badge">web component · own router · Lit</span>
-        <nav aria-label="Feature navigation">
-          <a href=${toHref(this.base)}>Home</a>
-          <a href=${toHref(this.base, 'inbox')}>Inbox</a>
-          <a href=${toHref(this.base, 'sent')}>Sent</a>
-        </nav>
         <section class="outlet" role="region" aria-label="Feature content" tabindex="-1">
           ${renderView(this.match, this.base)}
         </section>

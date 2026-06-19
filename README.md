@@ -42,8 +42,8 @@ src/
   feature-app.ts      the LitElement (view layer + router lifecycle)
   styles.ts           component styles (css``)
   routing.ts          route patterns + base-relative href helper (no concrete path)
-  model/messages.ts   domain data + lookup
-  views/              one lit-html view per route + the strategy-map dispatcher
+  model/items.ts      domain data + lookup
+  views/              list.ts, item.ts, not-found.ts + render-view.ts (strategy map)
 ```
 
 ## Scripts
