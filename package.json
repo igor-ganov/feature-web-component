@@ -17,10 +17,7 @@
     "dist",
     "src"
   ],
-  "sideEffects": [
-    "./dist/index.js",
-    "./src/index.ts"
-  ],
+  "sideEffects": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
